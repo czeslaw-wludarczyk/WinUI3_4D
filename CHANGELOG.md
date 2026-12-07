@@ -3,6 +3,13 @@
 All notable changes to WinUI for Delphi. Version numbers follow [semantic versioning](https://semver.org):
 from 1.0 on, a breaking change only comes with a new major version.
 
+## Unreleased
+
+### Packages
+
+- New `install-packages.bat`: builds the packages for Win32 and Win64 and installs them in the 32-bit and 64-bit IDEs in one step, and adds the `Source\*` folders to the library path; `install-packages.bat uninstall` undoes it.
+- New project group `Packages\WinUIForDelphi.groupproj` (WinUIForDelphiR, then WinUIForDelphiD): open it in RAD Studio, build with the Win32 platform in the 32-bit IDE or Win64 in the 64-bit IDE, then right-click WinUIForDelphiD > Install. No need to run `build-packages.bat` first: the design package generates `IDE\WinUI.Paths.inc` and builds `XamlPreview.exe` itself (`Tools\package-steps.bat`, shared with `build-packages.bat`).
+
 ## 1.0.0
 
 ### Windows App SDK 2

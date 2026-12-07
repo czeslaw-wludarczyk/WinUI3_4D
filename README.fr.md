@@ -189,15 +189,15 @@ end;
 
 ## Installation
 
-1. Fermer RAD Studio, puis compiler les paquets depuis ce dossier :
-   ```
-   build-packages.bat          (IDE 32 bits)
-   build-packages.bat Win64    (IDE 64 bits)
-   ```
-2. Dans RAD Studio : **Composant > Installer des paquets… > Ajouter…** et choisir `WinUIForDelphiD.bpl` dans le dossier BPL de votre IDE
-   (`C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl`, ou `...\Bpl\Win64`).
-3. Créer un projet par **Fichier > Nouveau > Autre… > Projets Delphi > WinUI for Delphi** :
+1. Fermer RAD Studio et lancer `install-packages.bat`. Il compile les paquets pour Win32 et Win64 et les installe dans l'IDE 32 bits et dans l'IDE 64 bits, et ajoute les dossiers `Source\*` au chemin de bibliothèque des deux plateformes. `install-packages.bat uninstall` annule le tout.
+2. Démarrer RAD Studio et créer un projet par **Fichier > Nouveau > Autre… > Projets Delphi > WinUI for Delphi** :
    *Application WinUI 3 Fiches* (designer) ou *Application WinUI 3 XAML* (XAML).
+
+Depuis l'IDE plutôt : ouvrir `Packages\WinUIForDelphi.groupproj`, choisir **Win32** dans l'IDE 32 bits ou **Win64** dans l'IDE 64 bits pour les deux projets, puis **Projet > Tout compiler** et clic droit sur **WinUIForDelphiD** > **Installer**. Les composants ne sont alors installés que dans l'IDE ouvert.
+
+La première compilation génère aussi `IDE\WinUI.Paths.inc` et compile `XamlPreview.exe`, copié à côté des BPL : rien d'autre à faire sur un clone neuf.
+
+Pour compiler sans installer : fermer RAD Studio et lancer `build-packages.bat` (IDE 32 bits) ou `build-packages.bat Win64` (IDE 64 bits) ; pour installer ensuite à la main, dans RAD Studio **Composant > Installer des paquets… > Ajouter…** et choisir `WinUIForDelphiD.bpl` dans le dossier BPL de votre IDE (`C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl`, ou `...\Bpl\Win64`).
 
 Pour compiler un projet en ligne de commande : `build.bat <dossier> [Win32|Win64]`, par exemple `build.bat Samples\Designer\Gallery Win64`.
 
@@ -234,7 +234,7 @@ Source\Designer\    composants façon VCL
 Source\Xaml\        runtime XAML, liaison de données, chargeur, génération de code
 Source\Extensible\  composants d'extension (ComboBox, plage de dates, grille de données)
 IDE\                expert RAD Studio : palette, assistants, designer XAML
-Packages\           WinUIForDelphiR (exécution) et WinUIForDelphiD (conception)
+Packages\           WinUIForDelphiR (exécution) et WinUIForDelphiD (conception), plus WinUIForDelphi.groupproj
 Preview\            aperçu XAML (incrusté dans l'IDE, ou lancé seul)
 Samples\            exemples au designer, en XAML et des extensions
 Redist\             amorceur du Windows App SDK (2.x, et 1.8 pour WUI_SDK18) et chargeur WebView2 (x86, x64)

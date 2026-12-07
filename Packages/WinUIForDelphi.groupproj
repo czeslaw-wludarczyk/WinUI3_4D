@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{4D51B648-CC29-4266-96C9-693EA0B45BEC}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="WinUIForDelphiR.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="WinUIForDelphiD.dproj">
+            <Dependencies>WinUIForDelphiR.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="WinUIForDelphiR">
+        <MSBuild Projects="WinUIForDelphiR.dproj"/>
+    </Target>
+    <Target Name="WinUIForDelphiR:Clean">
+        <MSBuild Projects="WinUIForDelphiR.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WinUIForDelphiR:Make">
+        <MSBuild Projects="WinUIForDelphiR.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="WinUIForDelphiD" DependsOnTargets="WinUIForDelphiR">
+        <MSBuild Projects="WinUIForDelphiD.dproj"/>
+    </Target>
+    <Target Name="WinUIForDelphiD:Clean" DependsOnTargets="WinUIForDelphiR:Clean">
+        <MSBuild Projects="WinUIForDelphiD.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WinUIForDelphiD:Make" DependsOnTargets="WinUIForDelphiR:Make">
+        <MSBuild Projects="WinUIForDelphiD.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="WinUIForDelphiR;WinUIForDelphiD"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="WinUIForDelphiR:Clean;WinUIForDelphiD:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="WinUIForDelphiR:Make;WinUIForDelphiD:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

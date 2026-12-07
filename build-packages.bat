@@ -18,11 +18,8 @@ set BPL=%BDSCOMMONDIR%\Bpl
 if /I "%PLAT%"=="Win64" set BPL=%BDSCOMMONDIR%\Bpl\Win64
 if not exist "%OUT%\dcu" mkdir "%OUT%\dcu"
 
-rem Dossiers des sources, ajoutés par les assistants au chemin de recherche
-> "%ROOT%IDE\WinUI.Paths.inc" echo const WUISourceDirs: array[0..3] of string = ('%ROOT%Source\Core', '%ROOT%Source\Designer', '%ROOT%Source\Xaml', '%ROOT%Source\Extensible');
-
-rem Aperçu XAML (toujours x86 : il tourne à côté de l'IDE)
-call "%ROOT%build.bat" Preview Win32 > nul || (echo Echec de XamlPreview & exit /b 1)
+rem WinUI.Paths.inc (chemins des sources) et aperçu XAML (XamlPreview.exe, Win32) : Tools\package-steps.bat
+call "%ROOT%Tools\package-steps.bat" pre || exit /b 1
 
 rem plateformes des composants pour la palette (ressource PLATFORMTARGETS)
 brcc32 -fo"%ROOT%IDE\WinUIForDelphiPlatforms.res" "%ROOT%IDE\WinUIForDelphiPlatforms.rc" > nul
@@ -38,7 +35,7 @@ if errorlevel 1 goto fail
 if errorlevel 1 goto fail
 popd
 
-copy /Y "%ROOT%Preview\Win32\XamlPreview.exe" "%BPL%\" > nul
+call "%ROOT%Tools\package-steps.bat" post "%BPL%" || exit /b 1
 echo.
 echo WinUIForDelphiR.bpl, WinUIForDelphiD.bpl et XamlPreview.exe dans %BPL%
 exit /b 0
